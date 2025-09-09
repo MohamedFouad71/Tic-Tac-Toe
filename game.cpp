@@ -1,0 +1,116 @@
+#include "game.hpp"
+
+bool player1 = 1;
+array<array<int, 3>, 3> board;
+void printMainWindow()
+{
+    cout << "##########################################################" << endl
+         << "###################### Tic Tac Toe #######################" << endl
+         << "##########################################################" << endl
+         << endl
+         << endl
+         << "1. Play" << endl
+         << "2. quit" << endl;
+}
+
+void initializeBoard()
+{
+    for (size_t i = 0; i < 3; i++)
+        for (size_t j = 0; j < 3; j++)
+            board.at(i).at(j) = 3 * i + j + 1;
+}
+
+void printBoard()
+{
+
+    cout << endl;
+    for (size_t i = 0; i < 3; i++)
+    {
+        cout << "|  ";
+        for (size_t j = 0; j < 3; j++)
+        {
+            if (board.at(i).at(j) == 0)
+                cout << "X";
+            else if (board.at(i).at(j) == -1)
+                cout << "O";
+            else
+                cout << board.at(i).at(j);
+
+            cout << "  ";
+        }
+
+        cout << "|" << endl;
+        if (i < 2)
+            cout << "|           |" << endl;
+    }
+    cout << endl;
+}
+
+void switchPlayer()
+{
+    player1 = !player1;
+}
+
+void assignValue(short &choice)
+{
+    int row = (choice - 1) / 3;
+    int column = (choice - 1) % 3;
+
+    while (board.at(row).at(column) < 1)
+    {
+        cout << "Already assigned, choice: ";
+        cin >> choice;
+        row = (choice - 1) / 3;
+        column = (choice - 1) % 3;
+    }
+    board.at(row).at(column) = player1 ? 0 : -1; // 0 for x and -1 for o
+}
+
+bool isWinner(int choice)
+{
+    int row = (choice - 1) / 3;
+    int column = (choice - 1) % 3;
+    int flag = player1 ? 0 : -1;
+
+    for (size_t i = 0; i < 3; i++)
+    {
+        if (board.at((row + i) % 3).at(column) != flag || board.at(row).at((column + i) % 3) != flag)
+            break;
+
+        if (i == 2)
+            return true;
+    }
+
+    // Check diagonals
+    if (choice % 4 == 1)
+    {
+        for (size_t i = 0; i < 3; i++)
+        {
+            if (board.at(i).at(i) != flag)
+                break;
+
+            if (i == 2)
+                return true;
+        }
+    }
+
+    switch (choice)
+    {
+    case 3:
+    case 5:
+    case 7:
+    {
+        for (size_t i = 0; i < 3; i++)
+        {
+            if (board.at(2 - i).at(i) != flag)
+                break;
+            if (i == 2)
+                return true;
+        }
+    }
+    default:
+        break;
+    }
+
+    return false;
+}
