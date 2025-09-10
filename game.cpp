@@ -9,8 +9,8 @@ void printMainWindow()
          << "##########################################################" << endl
          << endl
          << endl
-         << "1. Play" << endl
-         << "2. quit" << endl;
+         << "a. Play" << endl
+         << "b. quit" << endl;
 }
 
 void initializeBoard()
@@ -74,13 +74,21 @@ bool isWinner(int choice)
 
     for (size_t i = 0; i < 3; i++)
     {
-        if (board.at((row + i) % 3).at(column) != flag || board.at(row).at((column + i) % 3) != flag)
+        if (board.at(i).at(column) != flag)
             break;
 
         if (i == 2)
             return true;
     }
 
+    for (size_t i = 0; i < 3; i++)
+    {
+        if (board.at(row).at(i) != flag)
+            break;
+
+        if (i == 2)
+            return true;
+    }
     // Check diagonals
     if (choice % 4 == 1)
     {

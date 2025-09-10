@@ -3,11 +3,26 @@ using namespace std;
 
 int main()
 {
-    bool newGame = 1;
+    bool newGame;
+    char playOrQuit;
+
+    printMainWindow();
+
+PlayOrQuitChoice:
+    cout << "Choice: ";
+    cin >> playOrQuit;
+
+    while (playOrQuit != 'a' && playOrQuit != 'b')
+    {
+        cout << "please choose a valid choice" << endl;
+        goto PlayOrQuitChoice;
+    }
+    newGame = playOrQuit == 'a' ? 1 : 0;
 
     while (newGame)
     {
         initializeBoard();
+        player1 = 0;
 
         while (true)
         {
@@ -24,6 +39,8 @@ int main()
             assignValue(choice);
             if (!isWinner(choice))
                 continue;
+
+            printBoard();
 
             string player = player1 ? "Player 1" : "Player 2";
             cout << player << " Won !!!" << endl;
