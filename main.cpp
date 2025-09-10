@@ -23,9 +23,16 @@ PlayOrQuitChoice:
     {
         initializeBoard();
         player1 = 0;
+        plays = 0;
 
         while (true)
         {
+            if (plays == 9)
+            {
+                cout << "Draw" << endl;
+                newGame = playAgain();
+                break;
+            }
             switchPlayer();
             printBoard();
             if (player1)
@@ -45,19 +52,7 @@ PlayOrQuitChoice:
             string player = player1 ? "Player 1" : "Player 2";
             cout << player << " Won !!!" << endl;
 
-            cout << "Do you want to play again? (y / n) : ";
-
-            char retry;
-            cin >> retry;
-
-            while (retry != 'y' && retry != 'n')
-            {
-                cout << "Invalid choice, use lowercase letters" << endl;
-                cin >> retry;
-            }
-
-            newGame = retry == 'y' ? 1 : 0;
-
+            newGame = playAgain();
             break;
         }
     }

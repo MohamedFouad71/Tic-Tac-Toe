@@ -1,16 +1,22 @@
 #include "game.hpp"
 
 bool player1 = 1;
+short plays = 0;
+
 array<array<int, 3>, 3> board;
 void printMainWindow()
 {
-    cout << "##########################################################" << endl
+    cout << endl
+         << "##########################################################" << endl
          << "###################### Tic Tac Toe #######################" << endl
          << "##########################################################" << endl
-         << endl
-         << endl
-         << "a. Play" << endl
-         << "b. quit" << endl;
+         << "#                                                        #" << endl
+         << "#                      a. Play                           #" << endl
+         << "#                      b. quit                           #" << endl
+         << "#                                                        #" << endl
+         << "##########################################################" << endl
+         << "##########################################################" << endl
+         << endl;
 }
 
 void initializeBoard()
@@ -64,6 +70,7 @@ void assignValue(short &choice)
         column = (choice - 1) % 3;
     }
     board.at(row).at(column) = player1 ? 0 : -1; // 0 for x and -1 for o
+    plays++;
 }
 
 bool isWinner(int choice)
@@ -121,4 +128,20 @@ bool isWinner(int choice)
     }
 
     return false;
+}
+
+bool playAgain()
+{
+    cout << "Do you want to play again? (y / n) : ";
+
+    char retry;
+    cin >> retry;
+
+    while (retry != 'y' && retry != 'n')
+    {
+        cout << "Invalid choice, use lowercase letters" << endl;
+        cin >> retry;
+    }
+
+    return retry == 'y' ? 1 : 0;
 }
